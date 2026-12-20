@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caio Gabriel</title>
+<meta name="description" content="Cartão digital do Caio Gabriel">
+<meta name="theme-color" content="#e10600">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ================= CONFIG: colors ================= */
+  :root {
+    --red: #e10600;      /* Speed Racer red */
+    --yellow: #ffd400;
+    --ink: #111;
+    --paper: #f4efe4;
+    --cork: #b8875a;
+    --blue: #0a3cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+    color: var(--ink);
+    background-color: var(--cork);
+    /* cork grain: SVG noise, no images needed */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    padding: 18px 14px 40px;
+  }
+  .wrap { max-width: 440px; margin: 0 auto; }
+
+  /* ---------- Y2K window ---------- */
+  .win {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    transform: rotate(-1.2deg);
+  }
+  .bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--blue); color: #fff;
+    border-bottom: 3px solid var(--ink);
+    padding: 5px 6px 5px 10px;
+    font: 700 13px/1 "Space Mono", monospace;
+  }
+  .bar span { flex: 1; letter-spacing: .02em; }
+  .bar i {
+    width: 18px; height: 18px; display: block;
+    background: var(--paper); border: 2px solid var(--ink);
+    font: 700 11px/14px "Space Mono", monospace; color: var(--ink); text-align: center; font-style: normal;
+  }
+
+  /* ---------- photo, halftone ---------- */
+  .photo {
+    position: relative; margin: 14px 14px 0; height: 250px;
+    border: 3px solid var(--ink); overflow: hidden; background: #ddd;
+  }
+  .photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: grayscale(1) contrast(1.6) brightness(1.05);
+  }
+  .photo::after {           /* halftone dot screen over the photo */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(0,0,0,.55) 1.1px, transparent 1.6px);
+    background-size: 5px 5px;
+    mix-blend-mode: multiply;
+  }
+  .photo .fallback {        /* shown only if foto.jpg is missing */
+    position: absolute; inset: 0; display: none; align-items: flex-start; padding: 12px;
+    background:
+      radial-gradient(circle at 62% 40%, #000 0 17%, transparent 17.5%),
+      radial-gradient(ellipse 34% 30% at 62% 100%, #000 0 99%, transparent 100%),
+      linear-gradient(160deg, #fff 0 40%, #888 100%);
+    font: 64px/1 "Anton", Impact, sans-serif; color: var(--paper);
+    -webkit-text-stroke: 2px var(--ink);
+  }
+  .photo.noimg img { display: none; }
+  .photo.noimg .fallback { display: flex; }
+  .sticker {
+    position: absolute; right: -6px; top: 14px; z-index: 2;
+    background: var(--yellow); border: 3px solid var(--ink);
+    padding: 4px 10px; transform: rotate(6deg);
+    font: 700 12px/1.2 "Space Mono", monospace; text-transform: uppercase;
+  }
+
+  /* ---------- ransom-note name ---------- */
+  .name { padding: 0 14px; margin-top: -26px; position: relative; z-index: 3; }
+  .name .row { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
+  .name b {
+    display: inline-block; padding: 2px 6px 0; border: 2px solid var(--ink);
+    font-weight: 400; line-height: 1; font-size: 40px;
+  }
+  .name b:nth-child(6n+1) { font-family: "Anton", Impact, sans-serif; background: var(--red); color: #fff; transform: rotate(-4deg); }
+  .name b:nth-child(6n+2) { font-family: Georgia, "Times New Roman", serif; background: #fff; font-style: italic; transform: rotate(3deg); }
+  .name b:nth-child(6n+3) { font-family: "Archivo Black", sans-serif; background: var(--ink); color: var(--yellow); transform: rotate(-2deg); font-size: 34px; }
+  .name b:nth-child(6n+4) { font-family: "Space Mono", monospace; font-weight: 700; background: var(--yellow); transform: rotate(5deg); font-size: 36px; }
+  .name b:nth-child(6n+5) { font-family: "Anton", Impact, sans-serif; background: #fff; color: var(--blue); transform: rotate(-3deg); }
+  .name b:nth-child(6n)   { font-family: Georgia, serif; font-weight: 700; background: var(--paper); transform: rotate(2deg); font-size: 38px; }
+
+  .role { padding: 8px 14px 0; font-size: 13px; line-height: 1.45; }
+  .role strong { background: var(--ink); color: var(--paper); padding: 0 4px; font-weight: 700; }
+
+  /* ---------- actions ---------- */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 14px 16px; }
+  .btn {
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 74px;
+    padding: 9px 10px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    text-decoration: none; color: var(--ink); background: #fff;
+    font: 700 12px/1.2 "Space Mono", monospace; text-transform: uppercase;
+  }
+  .btn big { font: 26px/1 "Anton", Impact, sans-serif; text-transform: none; letter-spacing: .01em; }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.save { grid-column: 1 / -1; background: var(--red); color: #fff; min-height: 86px; }
+  .btn.save big { font-size: 34px; }
+  .btn.wa { background: var(--yellow); }
+  .btn.call { background: #fff; }
+  .btn.ig { background: var(--ink); color: var(--paper); grid-column: 1 / -1; min-height: 56px; flex-direction: row; align-items: center; }
+  .num { padding: 0 14px 16px; font-size: 13px; }
+  .num a { color: var(--ink); }
+
+  .foot {
+    margin: 22px 4px 0; font-size: 11px; color: var(--paper);
+    text-shadow: 1px 1px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="win" aria-label="Cartão digital">
+    <div class="bar"><span id="file">caio_gabriel.vcf</span><i>_</i><i>□</i><i>×</i></div>
+
+    <div class="photo" id="photo">
+      <!-- Put a square-ish photo named foto.jpg next to this file (≈800x800, < 300 KB). -->
+      <img src="foto.jpg" alt="Foto do Caio" id="photoImg">
+      <div class="fallback" aria-hidden="true">CG</div>
+      <div class="sticker" id="sticker">Mecatrônica · UnB</div>
+    </div>
+
+    <h1 class="name" id="name" aria-label="Caio Gabriel"></h1>
+
+    <p class="role" id="role"></p>
+
+    <nav class="actions">
+      <a class="btn save" id="save" href="caio.vcf" download="caio_gabriel.vcf">
+        <span>toque aqui</span><big>Salvar contato</big>
+      </a>
+      <a class="btn wa" id="wa" href="#"><span>mensagem</span><big>WhatsApp</big></a>
+      <a class="btn call" id="call" href="#"><span>ligação</span><big>Ligar</big></a>
+      <a class="btn ig" id="ig" href="#"><span id="igText">@instagram</span></a>
+    </nav>
+
+    <p class="num">Número: <a id="numLink" href="#"></a></p>
+  </section>
+  <p class="foot">Você aproximou o celular de uma tag NFC feita na oficina. Funciona, né?</p>
+</main>
+
+<script>
+  /* ===================== CONFIG (edit here) ===================== */
+  const CARD = {
+    name: ["CAIO", "GABRIEL"],                     // one array item per line of cut-out letters
+    role: "<strong>Eng. Mecatrônica · UnB</strong> &nbsp;Robótica, impressão 3D, props e animatrônicos. Brasília, DF.",
+    sticker: "Mecatrônica · UnB",
+    phoneE164: "+5561900000000",                   // PLACEHOLDER: your number, +55 DDD number, digits only after +
+    phonePretty: "(61) 90000-0000",                // PLACEHOLDER: as people should read it
+    waMessage: "Oi Caio! Peguei teu contato pelo cartão NFC.",
+    instagram: "",                                 // PLACEHOLDER: handle without @, or "" to hide the button
+  };
+  /* ============================================================== */
+
+  const $ = (id) => document.getElementById(id);
+
+  // ransom-note letters
+  const nameEl = $("name");
+  CARD.name.forEach((word) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    [...word].forEach((ch) => {
+      const b = document.createElement("b");
+      b.textContent = ch;
+      row.appendChild(b);
+    });
+    nameEl.appendChild(row);
+  });
+
+  $("role").innerHTML = CARD.role;   // trusted: written by you in this file
+  $("sticker").textContent = CARD.sticker;
+
+  const digits = CARD.phoneE164.replace(/\D/g, "");
+  $("call").href = "tel:" + CARD.phoneE164;
+  $("wa").href = "https://wa.me/" + digits + "?text=" + encodeURIComponent(CARD.waMessage);
+  $("numLink").href = "tel:" + CARD.phoneE164;
+  $("numLink").textContent = CARD.phonePretty;
+
+  if (CARD.instagram) {
+    $("ig").href = "https://instagram.com/" + encodeURIComponent(CARD.instagram);
+    $("igText").textContent = "@" + CARD.instagram + "  →  Instagram";
+  } else {
+    $("ig").remove();
+  }
+
+  // photo fallback
+  const img = $("photoImg");
+  const noImg = () => $("photo").classList.add("noimg");
+  img.addEventListener("error", noImg);
+  if (img.complete && img.naturalWidth === 0) noImg();
+</script>
+</body>
+</html>
