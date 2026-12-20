@@ -1,9 +1,11 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Gabriel;Caio;;;
-FN:Caio Gabriel
+N:Fonseca;Caio;;;
+FN:Caio Fonseca
 TITLE:Estudante de Engenharia Mecatrônica
 ORG:UnB
-TEL;TYPE=CELL:+5561900000000
-NOTE:Robótica, impressão 3D, props e animatrônicos.
+TEL;TYPE=CELL:+5561999164616
+EMAIL;TYPE=INTERNET:caiocaserio@gmail.com
+URL:https://instagram.com/kuyo.fonseca
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/kuyo.fonseca
 END:VCARD
